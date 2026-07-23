@@ -1,100 +1,1752 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="icon" href="images/flowerIcon2.png">
-  <title>Daisy: web engineer</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html,
-    body {
-      min-height: 100vh;
-    }
-
-    body {
-      display: grid;
-      place-items: center;
-      padding: 24px;
-      font-family: Helvetica, Arial, sans-serif;
-      background: #eef7f5;
-      color: #f7fffc;
-    }
-
-    .card {
-      width: min(88vw, 520px);
-      aspect-ratio: 1.72 / 1;
-      background: #FFA69E;
-      border-radius: 22px;
-      box-shadow:
-        0 28px 70px rgba(8, 75, 73, 0.22),
-        0 2px 0 rgba(255, 255, 255, 0.22) inset;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 42px;
-    }
-
-    .flower {
-      width: 54px;
-      height: 54px;
-      margin-bottom: 28px;
-      opacity: 0.95;
-      object-fit: contain;
-      display: block;
-    }
-
-    h1 {
-      font-size: clamp(38px, 7vw, 58px);
-      font-weight: 100;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      margin-bottom: 18px;
-    }
-
-    .details {
-      display: grid;
-      gap: 8px;
-      font-size: clamp(16px, 2.5vw, 20px);
-      font-weight: 300;
-      letter-spacing: 0.01em;
-      color: rgba(247, 255, 252, 0.92);
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    @media (max-width: 520px) {
-      .card {
-        padding: 30px;
-        border-radius: 18px;
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#0b0b0b" />
+    <meta
+      name="description"
+      content="Daisy T designs and builds polished websites, lean MVPs and digital products for founders and small businesses. Website projects from £300."
+    />
+    <link rel="canonical" href="https://daisyt.co/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content="Daisy T" />
+    <meta
+      property="og:title"
+      content="Website Designer &amp; MVP Developer in London | Daisy T"
+    />
+    <meta
+      property="og:description"
+      content="Website design, product design and lean MVP development for founders and small businesses. Website projects from £300."
+    />
+    <meta property="og:url" content="https://daisyt.co/" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Website Designer &amp; MVP Developer in London | Daisy T"
+    />
+    <meta
+      name="twitter:description"
+      content="Website design, product design and lean MVP development for founders and small businesses. Website projects from £300."
+    />
+    <title>Website Designer &amp; MVP Developer in London | Daisy T</title>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://daisyt.co/#website",
+            "url": "https://daisyt.co/",
+            "name": "Daisy T",
+            "description": "Website design, product design and MVP development in London"
+          },
+          {
+            "@type": "Person",
+            "@id": "https://daisyt.co/#daisy",
+            "name": "Daisy T",
+            "url": "https://daisyt.co/",
+            "email": "mailto:hello@daisyt.co",
+            "jobTitle": "Website Designer and MVP Developer",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "London",
+              "addressCountry": "GB"
+            },
+            "knowsAbout": [
+              "Website design",
+              "Web development",
+              "Product design",
+              "UX design",
+              "UI design",
+              "MVP development",
+              "Software engineering"
+            ],
+            "makesOffer": [
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Website design and development"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "MVP design and development"
+                }
+              },
+              {
+                "@type": "Offer",
+                "itemOffered": {
+                  "@type": "Service",
+                  "name": "Product and UI/UX design"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root {
+        --ink: #11100f;
+        --paper: #f4f1ea;
+        --coral: #f2d43d;
+        --pad: clamp(20px, 4vw, 58px);
       }
 
-      .flower {
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        margin: 0;
+        min-height: 100%;
+        background: var(--paper);
+        scrollbar-gutter: stable;
+      }
+      body {
+        margin: 0;
+        min-height: 100%;
+        background: #000;
+        font-family: Helvetica, Arial, sans-serif;
+        color: var(--ink);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+      button,
+      a {
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      /* Intro */
+      #intro {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background: #000;
+        color: #fff;
+        overflow: hidden;
+        transition: none;
+      }
+      #intro.finished {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .scene {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        opacity: 0;
+        visibility: hidden;
+        overflow: hidden;
+        transition:
+          opacity 0.32s ease,
+          visibility 0.32s;
+        isolation: isolate;
+      }
+      .scene.active {
+        opacity: 1;
+        visibility: visible;
+      }
+      .blackout {
+        position: absolute;
+        inset: 0;
+        z-index: 25;
+        background: #000;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 0.18s ease,
+          visibility 0.18s;
+      }
+      .blackout.on {
+        opacity: 1;
+        visibility: visible;
+      }
+      .scene-word {
+        position: relative;
+        z-index: 5;
+        margin: 0;
+        font-size: clamp(64px, 16vw, 230px);
+        line-height: 0.8;
+        letter-spacing: -0.075em;
+        font-weight: 500;
+        text-align: center;
+      }
+
+      .intro-ui {
+        position: absolute;
+        z-index: 30;
+        left: max(18px, env(safe-area-inset-left));
+        right: max(18px, env(safe-area-inset-right));
+        bottom: max(18px, env(safe-area-inset-bottom));
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        pointer-events: none;
+        mix-blend-mode: difference;
+        color: white;
+      }
+      .progress {
+        display: flex;
+        gap: 6px;
+      }
+      .progress i {
+        width: 22px;
+        height: 2px;
+        background: rgba(255, 255, 255, 0.28);
+        transition:
+          background 0.3s,
+          width 0.3s;
+      }
+      .progress i.on {
+        width: 38px;
+        background: #fff;
+      }
+      #skip {
+        pointer-events: auto;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: inherit;
+        padding: 12px 0 12px 20px;
+        font:
+          500 11px/1 Helvetica,
+          Arial,
+          sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+      }
+
+      /* Intro: swirl */
+      #scene-your {
+        background: #ff5c42;
+      }
+      .swirl {
+        position: absolute;
+        width: min(145vmax, 1600px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: repeating-conic-gradient(
+          from 4deg,
+          #ff5c42 0deg 8deg,
+          #ffc6b7 8deg 15deg,
+          #111 15deg 19deg,
+          #f6f0e7 19deg 28deg
+        );
+        animation: spin 7.1s linear infinite;
+        filter: saturate(1.15);
+      }
+      .swirl::after {
+        content: "";
+        position: absolute;
+        inset: 14%;
+        border-radius: 50%;
+        background: inherit;
+        transform: rotate(22deg) scale(0.78);
+        filter: blur(1px);
+      }
+      #scene-your .scene-word {
+        color: #fff;
+        text-shadow: 0 5px 28px rgba(0, 0, 0, 0.2);
+        animation: wordPop 1.33s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg) scale(1.08);
+        }
+      }
+      @keyframes wordPop {
+        0% {
+          transform: scale(0.35) rotate(-8deg);
+          filter: blur(12px);
+          opacity: 0;
+        }
+        35% {
+          opacity: 1;
+          filter: blur(0);
+        }
+        80% {
+          transform: scale(1) rotate(0);
+        }
+        100% {
+          transform: scale(1.18);
+        }
+      }
+
+      /* Intro: liquid */
+      #scene-website {
+        background: #05060a;
+      }
+      #liquid {
+        position: absolute;
+        inset: -5%;
+        width: 110%;
+        height: 110%;
+        filter: saturate(1.2) contrast(1.1);
+      }
+      #scene-website::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        background: radial-gradient(
+          circle at center,
+          transparent 0 28%,
+          rgba(0, 0, 0, 0.12) 55%,
+          rgba(0, 0, 0, 0.72) 100%
+        );
+      }
+      #scene-website .scene-word {
+        z-index: 4;
+        color: transparent;
+        -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.92);
+        text-shadow: 0 0 40px rgba(154, 192, 255, 0.32);
+        animation: breathe 1.6s ease-in-out both;
+      }
+      @keyframes breathe {
+        0% {
+          opacity: 0;
+          transform: scale(1.28);
+          filter: blur(20px);
+          letter-spacing: 0.12em;
+        }
+        38% {
+          opacity: 1;
+          filter: blur(0);
+        }
+        100% {
+          transform: scale(0.96);
+          letter-spacing: -0.075em;
+        }
+      }
+
+      /* Intro: letter tiles */
+      #scene-speaks {
+        background: #ffc9dc;
+        color: #111;
+      }
+      #scene-speaks::before,
+      #scene-speaks::after {
+        content: "";
+        position: absolute;
+        width: 42vmax;
+        aspect-ratio: 1;
+        border-radius: 48% 52% 65% 35% / 42% 38% 62% 58%;
+        animation: blobDance 1.42s ease-in-out infinite alternate;
+      }
+      #scene-speaks::before {
+        left: -18vmax;
+        top: -22vmax;
+        background: #ff5c42;
+        transform: rotate(18deg);
+      }
+      #scene-speaks::after {
+        right: -18vmax;
+        bottom: -24vmax;
+        background: #52a8ff;
+        animation-delay: -0.7s;
+      }
+      .speak-burst {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        z-index: 2;
+      }
+      .speak-burst i {
+        position: absolute;
+        left: var(--x);
+        top: var(--y);
+        width: var(--size);
+        height: var(--size);
+        border-radius: 50%;
+        background: var(--colour);
+        animation: bubblePop 1.07s var(--delay) cubic-bezier(0.2, 0.8, 0.2, 1)
+          both infinite;
+      }
+      .speak-word {
+        position: relative;
+        z-index: 5;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(2px, 0.8vw, 14px);
+        perspective: 800px;
+      }
+      .speak-word span {
+        display: inline-grid;
+        place-items: center;
+        width: clamp(52px, 12vw, 172px);
+        aspect-ratio: 0.83;
+        border: clamp(2px, 0.25vw, 4px) solid #111;
+        border-radius: 48% 52% 44% 56% / 52% 42% 58% 48%;
+        background: var(--tile);
+        color: #111;
+        font-size: clamp(58px, 11vw, 158px);
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.08em;
+        box-shadow: clamp(5px, 0.9vw, 14px) clamp(6px, 1vw, 16px) 0 #111;
+        transform-origin: 50% 100%;
+        animation: letterBoing 1.32s var(--delay)
+          cubic-bezier(0.16, 0.9, 0.28, 1.18) both;
+      }
+      .speak-word span:nth-child(1) {
+        --tile: #dfff4f;
+        --delay: 0.02s;
+        transform: rotate(-8deg);
+      }
+      .speak-word span:nth-child(2) {
+        --tile: #52a8ff;
+        --delay: 0.12s;
+        transform: rotate(5deg);
+      }
+      .speak-word span:nth-child(3) {
+        --tile: #ff765f;
+        --delay: 0.22s;
+        transform: rotate(-4deg);
+      }
+      .speak-word span:nth-child(4) {
+        --tile: #f5f0e6;
+        --delay: 0.32s;
+        transform: rotate(7deg);
+      }
+      .speak-word span:nth-child(5) {
+        --tile: #b8a1ff;
+        --delay: 0.42s;
+        transform: rotate(-5deg);
+      }
+      .speak-word span:nth-child(6) {
+        --tile: #ffef5a;
+        --delay: 0.52s;
+        transform: rotate(4deg);
+      }
+
+      @keyframes letterBoing {
+        0% {
+          opacity: 0;
+          transform: translateY(120vh) rotate(35deg) scale(0.45);
+        }
+        58% {
+          opacity: 1;
+          transform: translateY(-8%) rotate(-5deg) scale(1.08);
+        }
+        74% {
+          transform: translateY(4%) rotate(3deg) scale(0.96);
+        }
+        100% {
+          opacity: 1;
+          transform: translateY(0) rotate(var(--rest, 0deg)) scale(1);
+        }
+      }
+      @keyframes bubblePop {
+        0%,
+        15% {
+          opacity: 0;
+          transform: translateY(40px) scale(0);
+        }
+        45% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        78%,
+        100% {
+          opacity: 0;
+          transform: translateY(-70px) scale(0.35);
+        }
+      }
+      @keyframes blobDance {
+        to {
+          transform: rotate(-12deg) scale(1.18) translate(7%, 4%);
+          border-radius: 35% 65% 38% 62% / 60% 30% 70% 40%;
+        }
+      }
+
+      /* Intro: page build */
+      #scene-volumes {
+        overflow: hidden;
+        background: var(--paper);
+        color: var(--ink);
+        padding: 0;
+      }
+      .build-site {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 0 var(--pad);
+        background: var(--paper);
+      }
+      #scene-volumes.active .build-site {
+        animation: buildFade 0.3s ease both;
+      }
+      .build-nav {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid transparent;
+        opacity: 0;
+      }
+      .build-nav::after,
+      .build-footer::before {
+        content: "";
+        position: absolute;
+        left: var(--pad);
+        right: var(--pad);
+        height: 1px;
+        background: rgba(17, 16, 15, 0.2);
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      .build-nav::after {
+        top: 83px;
+      }
+      .build-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .build-mark {
+        width: 28px;
+        height: 28px;
+      }
+      #scene-volumes.active .build-nav {
+        animation: buildFade 0.34s 0.22s ease both;
+      }
+      #scene-volumes.active .build-nav::after {
+        animation: drawLine 0.56s 0.2s ease both;
+      }
+      .build-hero {
+        min-width: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.6fr);
+        gap: clamp(40px, 8vw, 130px);
+        align-items: end;
+        padding: clamp(48px, 8vh, 100px) 0 clamp(48px, 7vh, 86px);
+      }
+      .build-copy {
+        min-width: 0;
+      }
+      .build-eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 clamp(22px, 4vh, 44px);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      .build-eyebrow::before {
+        content: "";
+        width: 0;
+        height: 1px;
+        background: currentColor;
+      }
+      #scene-volumes.active .build-eyebrow {
+        animation: buildUp 0.36s 0.5s ease both;
+      }
+      #scene-volumes.active .build-eyebrow::before {
+        animation: eyebrowLine 0.32s 0.6s ease both;
+      }
+      .build-title {
+        position: relative;
+        height: 0.72em;
+        margin: 0;
+        font-size: clamp(72px, 13.2vw, 220px);
+        font-weight: 500;
+        letter-spacing: -0.085em;
+        line-height: 0.72;
+        white-space: nowrap;
+      }
+      .build-title > span {
+        position: absolute;
+        left: 0;
+        bottom: 0;
+      }
+      .build-volumes {
+        opacity: 1;
+        transform: none;
+      }
+      .build-daisy {
+        opacity: 0;
+        transform: none;
+      }
+      .build-daisy em {
+        color: transparent;
+        -webkit-text-stroke: clamp(1px, 0.11vw, 2px) var(--ink);
+        font-style: normal;
+      }
+      .build-daisy i {
+        color: var(--coral);
+        font-style: normal;
+      }
+      #scene-volumes.active .build-volumes {
+        animation: volumesHold 3.73s 0.05s ease both;
+      }
+      #scene-volumes.active .build-daisy {
+        animation: daisyReplace 0.46s 3.71s cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+      .build-statement {
+        max-width: 700px;
+        margin: clamp(34px, 6vh, 70px) 0 0;
+        font-size: clamp(22px, 2.2vw, 36px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      .build-statement span {
+        color: rgba(17, 16, 15, 0.4);
+      }
+      #scene-volumes.active .build-statement {
+        animation: buildUp 0.4s 0.94s ease both;
+      }
+      .build-offer {
+        align-self: end;
+        border-top: 1px solid var(--ink);
+        padding-top: 18px;
+        opacity: 0;
+        transform: translateX(40px);
+      }
+      .build-offer-label {
+        margin: 0 0 48px;
+        color: rgba(17, 16, 15, 0.55);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+      }
+      .build-offer h3 {
+        margin: 0 0 32px;
+        font-size: clamp(34px, 4vw, 64px);
+        line-height: 0.95;
+        font-weight: 500;
+        letter-spacing: -0.06em;
+      }
+      .build-offer h3 small {
+        display: block;
+        margin-top: 8px;
+        font-size: 0.34em;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        font-weight: 400;
+        color: rgba(17, 16, 15, 0.55);
+      }
+      .build-button {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 60px;
+        border: 1px solid var(--ink);
+        border-radius: 100px;
+        padding: 0 22px;
+        font-size: 13px;
+      }
+      .build-button .line-arrow {
+        width: 25px;
+        height: 14px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      #scene-volumes.active .build-offer {
+        animation: buildSide 0.44s 1.16s cubic-bezier(0.2, 0.75, 0.2, 1) both;
+      }
+      .build-footer {
+        position: relative;
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid transparent;
+        color: rgba(17, 16, 15, 0.6);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+        opacity: 0;
+      }
+      .build-footer > span:last-child {
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+      .build-footer::before {
+        top: 0;
+      }
+      #scene-volumes.active .build-footer {
+        animation: buildFade 0.32s 1.36s ease both;
+      }
+      #scene-volumes.active .build-footer::before {
+        animation: drawLine 0.52s 1.32s ease both;
+      }
+      .build-cursor {
+        position: absolute;
+        z-index: 8;
+        width: 13px;
+        height: 19px;
+        opacity: 0;
+        pointer-events: none;
+        filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.16));
+      }
+      #scene-volumes.active .build-cursor {
+        animation: cursorBuild 2.71s 0.16s ease-in-out both;
+      }
+      [data-type] {
+        white-space: normal;
+      }
+      .type-strong {
+        color: var(--ink) !important;
+      }
+      .is-typing::after {
+        content: "";
+        display: inline-block;
+        width: 1px;
+        height: 0.82em;
+        margin-left: 2px;
+        background: currentColor;
+        vertical-align: -0.03em;
+        animation: typeBlink 0.32s steps(1) infinite;
+      }
+      @keyframes buildFade {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes drawLine {
+        to {
+          transform: scaleX(1);
+        }
+      }
+      @keyframes buildUp {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes eyebrowLine {
+        to {
+          width: 46px;
+        }
+      }
+      @keyframes buildSide {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      @keyframes typeBlink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes volumesHold {
+        0%,
+        88% {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+        100% {
+          opacity: 0;
+          transform: none;
+          filter: blur(7px);
+        }
+      }
+      @keyframes daisyReplace {
+        from {
+          opacity: 0;
+          transform: none;
+          filter: blur(9px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+          filter: none;
+        }
+      }
+      @keyframes cursorBuild {
+        0% {
+          opacity: 0;
+          left: 78%;
+          top: 14%;
+        }
+        8% {
+          opacity: 1;
+        }
+        30% {
+          left: 22%;
+          top: 17%;
+        }
+        56% {
+          left: 67%;
+          top: 52%;
+        }
+        78% {
+          left: 88%;
+          top: 74%;
+          opacity: 1;
+        }
+        100% {
+          left: 88%;
+          top: 74%;
+          opacity: 0;
+        }
+      }
+
+      #site {
+        min-height: 100svh;
+        background: var(--paper);
+        overflow-x: hidden;
+      }
+
+      .site-shell {
+        width: 100%;
+        min-width: 0;
+        display: grid;
+        grid-template-rows: auto auto;
+        padding: 0 var(--pad);
+      }
+      .site-nav {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(17, 16, 15, 0.2);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 14px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+      .daisy-mark {
+        width: 28px;
+        height: 28px;
+      }
+      .hero {
+        min-width: 0;
+        min-height: calc(100svh - 158px);
+        display: grid;
+        grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.6fr);
+        gap: clamp(40px, 8vw, 130px);
+        align-items: end;
+        padding: clamp(48px, 8vh, 100px) 0 clamp(48px, 7vh, 86px);
+      }
+      .hero-copy {
+        min-width: 0;
+      }
+      .eyebrow {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 clamp(22px, 4vh, 44px);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .eyebrow::before {
+        content: "";
         width: 46px;
-        height: 46px;
-        margin-bottom: 22px;
+        height: 1px;
+        background: currentColor;
       }
-    }
-  </style>
+      .hero h1 {
+        max-width: 1050px;
+        margin: 0;
+        font-size: clamp(72px, 13.2vw, 220px);
+        font-weight: 500;
+        letter-spacing: -0.085em;
+        line-height: 0.72;
+        text-wrap: balance;
+      }
+      .hero h1 .outline {
+        color: transparent;
+        -webkit-text-stroke: clamp(1px, 0.11vw, 2px) var(--ink);
+      }
+      .hero h1 .dot {
+        color: var(--coral);
+      }
+      .hero-statement {
+        max-width: 700px;
+        margin: clamp(34px, 6vh, 70px) 0 0;
+        font-size: clamp(22px, 2.2vw, 36px);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+        text-wrap: balance;
+      }
+      .hero-statement span {
+        color: rgba(17, 16, 15, 0.4);
+      }
 
-</head>
-<body>
-  <main class="card" aria-label="Daisy business card">
-    <img class="flower" src="./images/flowerIcon.png" alt="" aria-hidden="true" />
+      .offer {
+        align-self: end;
+        border-top: 1px solid var(--ink);
+        padding-top: 18px;
+      }
+      .offer-label {
+        margin: 0 0 48px;
+        color: rgba(17, 16, 15, 0.55);
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.13em;
+      }
+      .offer h2 {
+        margin: 0 0 32px;
+        font-size: clamp(34px, 4vw, 64px);
+        line-height: 0.95;
+        font-weight: 500;
+        letter-spacing: -0.06em;
+      }
+      .offer h2 small {
+        display: block;
+        margin-top: 8px;
+        font-size: 0.34em;
+        line-height: 1.2;
+        letter-spacing: -0.015em;
+        font-weight: 400;
+        color: rgba(17, 16, 15, 0.55);
+      }
+      .contact-button {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 60px;
+        border: 1px solid var(--ink);
+        border-radius: 100px;
+        padding: 0 22px;
+        overflow: hidden;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 13px;
+        transition:
+          color 0.35s,
+          transform 0.25s;
+      }
+      .contact-button::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--ink);
+        transform: translateX(-102%);
+        transition: transform 0.45s cubic-bezier(0.65, 0, 0.35, 1);
+      }
+      .contact-button span {
+        position: relative;
+        z-index: 1;
+      }
+      .contact-button .line-arrow {
+        position: relative;
+        z-index: 1;
+        width: 25px;
+        height: 14px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.4;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        transition: transform 0.3s;
+      }
+      .contact-button:hover {
+        color: var(--paper);
+      }
+      .contact-button:hover::before {
+        transform: translateX(0);
+      }
+      .contact-button:hover .line-arrow {
+        transform: translateX(5px);
+      }
+      .contact-button:active {
+        transform: scale(0.98);
+      }
 
-    <h1>Daisy</h1>
+      .site-footer {
+        margin: 0 var(--pad);
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(17, 16, 15, 0.2);
+        color: rgba(17, 16, 15, 0.6);
+        font-size: 11px;
+        letter-spacing: 0.04em;
+      }
+      .site-footer a {
+        color: inherit;
+        text-underline-offset: 3px;
+      }
 
-    <div class="details">
-      <p>Software engineer</p>
-      <p>London</p>
-      <p>Email: <a href="mailto:hello@daisyt.co">hello@daisyt.co</a></p>
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--coral);
+        outline-offset: 4px;
+      }
+      #skip:focus-visible {
+        outline-color: white;
+      }
+
+      @media (max-width: 800px) {
+        .site-nav {
+          min-height: 68px;
+        }
+        .availability {
+          display: none;
+        }
+        .hero {
+          min-height: calc(100svh - 132px);
+          grid-template-columns: 1fr;
+          gap: 50px;
+          align-items: start;
+          padding: 42px 0 38px;
+        }
+        .hero h1 {
+          font-size: clamp(64px, 20vw, 112px);
+          line-height: 0.76;
+          white-space: nowrap;
+        }
+        .hero-statement {
+          font-size: clamp(21px, 7vw, 30px);
+          margin-top: 38px;
+        }
+        .offer {
+          width: 100%;
+        }
+        .offer-label {
+          margin-bottom: 30px;
+        }
+        .offer h2 {
+          font-size: 42px;
+        }
+        .site-footer {
+          min-height: 64px;
+        }
+        .site-footer > span:first-child {
+          display: none;
+        }
+        .speak-word {
+          gap: 3px;
+          width: 96vw;
+        }
+        .speak-word span {
+          width: clamp(38px, 14vw, 76px);
+          font-size: clamp(46px, 13vw, 72px);
+          box-shadow: 5px 7px 0 #111;
+        }
+        .build-nav {
+          min-height: 68px;
+        }
+        .build-nav::after {
+          top: 67px;
+        }
+        .build-hero {
+          grid-template-columns: 1fr;
+          gap: 50px;
+          align-items: start;
+          padding: 42px 0 38px;
+        }
+        .build-title {
+          height: 0.76em;
+          font-size: clamp(64px, 20vw, 112px);
+          line-height: 0.76;
+        }
+        .build-statement {
+          margin-top: 38px;
+          font-size: clamp(21px, 7vw, 30px);
+        }
+        .build-offer {
+          width: 100%;
+        }
+        .build-offer-label {
+          margin-bottom: 30px;
+        }
+        .build-offer h3 {
+          font-size: 42px;
+        }
+        .build-footer {
+          min-height: 64px;
+        }
+        .build-footer > span:first-child {
+          display: none;
+        }
+      }
+
+      @media (max-width: 420px) {
+        .scene-word {
+          font-size: 25vw;
+        }
+        .hero h1 {
+          font-size: 20vw;
+        }
+        .brand {
+          font-size: 13px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          scroll-behavior: auto !important;
+        }
+        .scene {
+          transition-duration: 0.12s;
+        }
+      }
+
+      /* Services */
+      .services {
+        margin: 0 var(--pad);
+        border-top: 1px solid rgba(17, 16, 15, 0.2);
+        padding: clamp(72px, 10vw, 150px) 0 clamp(80px, 12vw, 170px);
+      }
+      .services-kicker {
+        margin: 0 0 42px;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+      .services-intro {
+        display: grid;
+        grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+        gap: clamp(44px, 9vw, 150px);
+        align-items: end;
+        margin-bottom: clamp(70px, 10vw, 130px);
+      }
+      .services-intro h2 {
+        max-width: 900px;
+        margin: 0;
+        font-size: clamp(54px, 8.4vw, 132px);
+        font-weight: 500;
+        line-height: 0.82;
+        letter-spacing: -0.075em;
+      }
+      .services-intro p {
+        max-width: 430px;
+        margin: 0;
+        font-size: clamp(18px, 1.8vw, 25px);
+        line-height: 1.15;
+        letter-spacing: -0.035em;
+        color: rgba(17, 16, 15, 0.62);
+      }
+      .service-index {
+        border-top: 1px solid var(--ink);
+      }
+      .service-row {
+        display: grid;
+        grid-template-columns: 76px minmax(220px, 0.7fr) minmax(280px, 1fr) 32px;
+        gap: 24px;
+        align-items: start;
+        padding: 28px 0;
+        border-bottom: 1px solid rgba(17, 16, 15, 0.22);
+        transition:
+          padding 0.3s ease,
+          background 0.3s ease;
+      }
+      .service-row:hover {
+        padding-left: 14px;
+        padding-right: 14px;
+        background: rgba(242, 212, 61, 0.16);
+      }
+      .service-no {
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: rgba(17, 16, 15, 0.48);
+      }
+      .service-row h3 {
+        margin: 0;
+        font-size: clamp(31px, 4vw, 61px);
+        font-weight: 500;
+        line-height: 0.92;
+        letter-spacing: -0.055em;
+      }
+      .service-row p {
+        max-width: 620px;
+        margin: 2px 0 0;
+        font-size: 17px;
+        line-height: 1.35;
+        letter-spacing: -0.02em;
+        color: rgba(17, 16, 15, 0.68);
+      }
+      .service-arrow {
+        font-size: 24px;
+        transition: transform 0.3s ease;
+      }
+      .service-row:hover .service-arrow {
+        transform: translateX(6px);
+      }
+      .services-cta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 24px;
+        margin-top: 52px;
+      }
+      .services-cta p {
+        margin: 0;
+        font-size: 14px;
+        color: rgba(17, 16, 15, 0.62);
+      }
+      .services-cta a {
+        color: var(--ink);
+        font-size: 13px;
+        text-underline-offset: 5px;
+      }
+      @media (max-width: 800px) {
+        .services {
+          padding: 70px 0 90px;
+        }
+        .services-intro {
+          grid-template-columns: 1fr;
+          gap: 32px;
+          margin-bottom: 62px;
+        }
+        .services-intro h2 {
+          font-size: 17vw;
+        }
+        .service-row {
+          grid-template-columns: 42px 1fr 22px;
+          gap: 12px;
+        }
+        .service-row p {
+          grid-column: 2/4;
+          margin-top: 4px;
+        }
+        .service-row:hover {
+          padding-left: 0;
+          padding-right: 0;
+          background: none;
+        }
+        .services-cta {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="intro" aria-label="Introduction">
+      <section class="scene active" id="scene-your" aria-hidden="false">
+        <div class="swirl"></div>
+        <h2 class="scene-word">Your</h2>
+      </section>
+
+      <section class="scene" id="scene-website" aria-hidden="true">
+        <canvas id="liquid"></canvas>
+        <h2 class="scene-word">website</h2>
+      </section>
+
+      <section class="scene" id="scene-speaks" aria-hidden="true">
+        <div class="speak-burst" aria-hidden="true">
+          <i
+            style="
+              --x: 8%;
+              --y: 72%;
+              --size: 34px;
+              --colour: #ff765f;
+              --delay: 0.05s;
+            "
+          ></i>
+          <i
+            style="
+              --x: 18%;
+              --y: 18%;
+              --size: 54px;
+              --colour: #52a8ff;
+              --delay: 0.35s;
+            "
+          ></i>
+          <i
+            style="
+              --x: 73%;
+              --y: 12%;
+              --size: 40px;
+              --colour: #dfff4f;
+              --delay: 0.18s;
+            "
+          ></i>
+          <i
+            style="
+              --x: 86%;
+              --y: 67%;
+              --size: 66px;
+              --colour: #b8a1ff;
+              --delay: 0.5s;
+            "
+          ></i>
+          <i
+            style="
+              --x: 48%;
+              --y: 82%;
+              --size: 27px;
+              --colour: #ff765f;
+              --delay: 0.72s;
+            "
+          ></i>
+        </div>
+        <h2 class="speak-word" aria-label="speaks">
+          <span>S</span><span>p</span><span>e</span><span>a</span><span>k</span
+          ><span>s</span>
+        </h2>
+      </section>
+
+      <section class="scene" id="scene-volumes" aria-hidden="true">
+        <div class="build-site">
+          <svg class="build-cursor" viewBox="0 0 16 24" aria-hidden="true">
+            <path
+              d="M1 1v18l4.8-4.2 3.2 7.1 3.2-1.5-3.2-6.8H15L1 1Z"
+              fill="#fff"
+              stroke="#111"
+              stroke-width="1.4"
+            />
+          </svg>
+          <header class="build-nav">
+            <div class="build-brand">
+              <svg class="build-mark" viewBox="0 0 40 40" aria-hidden="true">
+                <g fill="none" stroke="currentColor" stroke-width="1.35">
+                  <ellipse cx="20" cy="9" rx="3.4" ry="7.2" />
+                  <ellipse cx="20" cy="31" rx="3.4" ry="7.2" />
+                  <ellipse cx="9" cy="20" rx="7.2" ry="3.4" />
+                  <ellipse cx="31" cy="20" rx="7.2" ry="3.4" />
+                  <ellipse
+                    cx="12.2"
+                    cy="12.2"
+                    rx="3.4"
+                    ry="7.2"
+                    transform="rotate(-45 12.2 12.2)"
+                  />
+                  <ellipse
+                    cx="27.8"
+                    cy="27.8"
+                    rx="3.4"
+                    ry="7.2"
+                    transform="rotate(-45 27.8 27.8)"
+                  />
+                  <ellipse
+                    cx="27.8"
+                    cy="12.2"
+                    rx="3.4"
+                    ry="7.2"
+                    transform="rotate(45 27.8 12.2)"
+                  />
+                  <ellipse
+                    cx="12.2"
+                    cy="27.8"
+                    rx="3.4"
+                    ry="7.2"
+                    transform="rotate(45 12.2 27.8)"
+                  />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="4.2"
+                    fill="#f2d43d"
+                    stroke="none"
+                  />
+                </g>
+              </svg>
+            </div>
+          </header>
+          <div class="build-hero">
+            <div class="build-copy">
+              <p class="build-eyebrow">
+                <span
+                  data-type="Software engineer · London"
+                  data-delay="640"
+                ></span>
+              </p>
+              <h2 class="build-title" aria-label="Volumes becomes Daisy T">
+                <span class="build-volumes">Volumes</span
+                ><span class="build-daisy">Daisy<em> T</em><i>.</i></span>
+              </h2>
+              <p
+                class="build-statement"
+                aria-label="Your website speaks before you do. Let’s make sure it says the right thing."
+              >
+                <span
+                  class="type-strong"
+                  data-type="Your website speaks before you do."
+                  data-delay="996"
+                ></span>
+                <span
+                  data-type="Let’s make sure it says the right thing."
+                  data-delay="1547"
+                ></span>
+              </p>
+            </div>
+            <aside class="build-offer">
+              <p
+                class="build-offer-label"
+                data-type="Web design &amp; development"
+                data-delay="1289"
+              ></p>
+              <h3>
+                <span data-type="From £300" data-delay="1671"></span
+                ><small
+                  data-type="Full website redesign + build"
+                  data-delay="1867"
+                ></small>
+              </h3>
+              <div class="build-button">
+                <span data-type="hello@daisyt.co" data-delay="2196"></span
+                ><svg class="line-arrow" viewBox="0 0 25 14" aria-hidden="true">
+                  <path d="M1 7h22M17 1l6 6-6 6" />
+                </svg>
+              </div>
+            </aside>
+          </div>
+          <footer class="build-footer">
+            <span
+              data-type="Independent design &amp; development"
+              data-delay="2311"
+            ></span
+            ><span id="build-year" data-type="" data-delay="2542"></span
+            ><span data-type="Start a project" data-delay="2684"></span>
+          </footer>
+        </div>
+      </section>
+
+      <div class="blackout" id="blackout" aria-hidden="true"></div>
+
+      <div class="intro-ui">
+        <div class="progress" aria-hidden="true">
+          <i class="on"></i><i></i><i></i><i></i>
+        </div>
+        <button id="skip" type="button">Skip intro</button>
+      </div>
     </div>
-  </main>
-</body>
+
+    <main id="site">
+      <div class="site-shell">
+        <nav class="site-nav" aria-label="Primary navigation">
+          <div class="brand">
+            <svg class="daisy-mark" viewBox="0 0 40 40" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="1.35">
+                <ellipse cx="20" cy="9" rx="3.4" ry="7.2" />
+                <ellipse cx="20" cy="31" rx="3.4" ry="7.2" />
+                <ellipse cx="9" cy="20" rx="7.2" ry="3.4" />
+                <ellipse cx="31" cy="20" rx="7.2" ry="3.4" />
+                <ellipse
+                  cx="12.2"
+                  cy="12.2"
+                  rx="3.4"
+                  ry="7.2"
+                  transform="rotate(-45 12.2 12.2)"
+                />
+                <ellipse
+                  cx="27.8"
+                  cy="27.8"
+                  rx="3.4"
+                  ry="7.2"
+                  transform="rotate(-45 27.8 27.8)"
+                />
+                <ellipse
+                  cx="27.8"
+                  cy="12.2"
+                  rx="3.4"
+                  ry="7.2"
+                  transform="rotate(45 27.8 12.2)"
+                />
+                <ellipse
+                  cx="12.2"
+                  cy="27.8"
+                  rx="3.4"
+                  ry="7.2"
+                  transform="rotate(45 12.2 27.8)"
+                />
+                <circle cx="20" cy="20" r="4.2" fill="#f2d43d" stroke="none" />
+              </g>
+            </svg>
+          </div>
+        </nav>
+
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">Software engineer · London</p>
+            <h1>
+              Daisy<span class="outline"> T</span><span class="dot">.</span>
+            </h1>
+            <p class="hero-statement">
+              <span class="type-strong"
+                >Your website speaks before you do.</span
+              >
+              <span>Let’s make sure it says the right thing.</span>
+            </p>
+          </div>
+
+          <aside class="offer">
+            <p class="offer-label">Web design &amp; development</p>
+            <h2>From £300<small>Full website redesign + build</small></h2>
+            <a
+              class="contact-button"
+              href="mailto:hello@daisyt.co?subject=Website%20project"
+            >
+              <span>hello@daisyt.co</span
+              ><svg class="line-arrow" viewBox="0 0 25 14" aria-hidden="true">
+                <path d="M1 7h22M17 1l6 6-6 6" />
+              </svg>
+            </a>
+          </aside>
+        </section>
+      </div>
+
+      <section class="services" aria-labelledby="services-title">
+        <p class="services-kicker">What I build</p>
+        <div class="services-intro">
+          <h2 id="services-title">Websites, MVPs<br />&amp; design.</h2>
+          <p>
+            I help founders and small businesses turn an idea into something
+            clear, useful and ready to put in front of people.
+          </p>
+        </div>
+        <div class="service-index">
+          <article class="service-row">
+            <span class="service-no">01</span>
+            <h3>Websites</h3>
+            <p>
+              Distinctive website design and development, from a focused landing
+              page to a complete redesign and build.
+            </p>
+            <span class="service-arrow">→</span>
+          </article>
+          <article class="service-row">
+            <span class="service-no">02</span>
+            <h3>MVPs</h3>
+            <p>
+              Lean product design and MVP development to test an idea, reach
+              early users and learn what to build next.
+            </p>
+            <span class="service-arrow">→</span>
+          </article>
+          <article class="service-row">
+            <span class="service-no">03</span>
+            <h3>Design support</h3>
+            <p>
+              Practical UI, UX and product design help for an existing website,
+              app or early-stage digital product.
+            </p>
+            <span class="service-arrow">→</span>
+          </article>
+        </div>
+        <div class="services-cta">
+          <p>Not sure what you need yet? That is completely fine.</p>
+          <a href="mailto:hello@daisyt.co?subject=Project%20idea"
+            >Tell me about your idea →</a
+          >
+        </div>
+      </section>
+
+      <footer class="site-footer">
+        <span>Independent design &amp; development</span>
+        <span>© <span id="year"></span> Daisy T</span>
+        <a href="mailto:hello@daisyt.co">Start a project</a>
+      </footer>
+    </main>
+
+    <script>
+      (() => {
+        const intro = document.querySelector("#intro");
+        const scenes = [...document.querySelectorAll(".scene")];
+        const bars = [...document.querySelectorAll(".progress i")];
+        const blackout = document.querySelector("#blackout");
+        const skip = document.querySelector("#skip");
+        const sceneTimes = [0, 1880, 3760, 5760];
+        const finalScene = scenes.length - 1;
+        let timers = [];
+        let running = true;
+
+        const currentYear = new Date().getFullYear();
+        document.querySelector("#year").textContent = currentYear;
+        document.querySelector("#build-year").dataset.type =
+          `© ${currentYear} Daisy T`;
+
+        const typedCopy = [
+          ...document.querySelectorAll("#scene-volumes [data-type]"),
+        ];
+
+        function clearTimers() {
+          timers.forEach(clearTimeout);
+          timers = [];
+        }
+
+        function resetTypedCopy() {
+          typedCopy.forEach((element) => {
+            element.textContent = "";
+            element.classList.remove("is-typing");
+          });
+        }
+
+        function typeSceneCopy() {
+          resetTypedCopy();
+          typedCopy.forEach((element) => {
+            const copy = element.dataset.type || "";
+            const delay = Number(element.dataset.delay || 0);
+            const speed = copy.length > 28 ? 11 : 13;
+            timers.push(
+              setTimeout(() => {
+                let index = 0;
+                element.classList.add("is-typing");
+                const typeNext = () => {
+                  element.textContent = copy.slice(0, ++index);
+                  if (index < copy.length) {
+                    timers.push(setTimeout(typeNext, speed));
+                  } else {
+                    element.classList.remove("is-typing");
+                  }
+                };
+                typeNext();
+              }, delay),
+            );
+          });
+        }
+
+        function showScene(index) {
+          scenes.forEach((scene, i) => {
+            scene.classList.toggle("active", i === index);
+            scene.setAttribute("aria-hidden", i === index ? "false" : "true");
+            bars[i].classList.toggle("on", i === index);
+          });
+          if (index === finalScene) typeSceneCopy();
+          else resetTypedCopy();
+        }
+
+        function finishIntro() {
+          if (!running) return;
+          running = false;
+          clearTimers();
+          blackout.classList.remove("on");
+          intro.classList.add("finished");
+          document.body.style.overflow = "auto";
+        }
+
+        function playIntro() {
+          clearTimers();
+          running = true;
+          document.body.style.overflow = "hidden";
+          intro.classList.remove("finished");
+          intro.style.display = "";
+          blackout.classList.remove("on");
+          showScene(0);
+          sceneTimes.slice(1).forEach((time, i) => {
+            timers.push(
+              setTimeout(() => blackout.classList.add("on"), time - 400),
+            );
+            timers.push(setTimeout(() => showScene(i + 1), time - 96));
+            timers.push(
+              setTimeout(() => blackout.classList.remove("on"), time),
+            );
+          });
+          timers.push(setTimeout(finishIntro, 10000));
+        }
+
+        skip.addEventListener("click", finishIntro);
+        document.addEventListener("keydown", (event) => {
+          if (running && ["Escape", "Enter", " "].includes(event.key))
+            finishIntro();
+        });
+        playIntro();
+
+        // Liquid background for the second scene.
+        const canvas = document.querySelector("#liquid");
+        const ctx = canvas.getContext("2d", { alpha: false });
+        let w = 0,
+          h = 0,
+          dpr = 1;
+
+        function resize() {
+          dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+          w = window.innerWidth;
+          h = window.innerHeight;
+          canvas.width = Math.round(w * dpr);
+          canvas.height = Math.round(h * dpr);
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        function renderLiquid(ms) {
+          const t = ms * 0.00035;
+          ctx.fillStyle = "#05060a";
+          ctx.fillRect(0, 0, w, h);
+          ctx.globalCompositeOperation = "screen";
+          const colors = [
+            "#3d00ff",
+            "#00d9ff",
+            "#ff2f92",
+            "#8cffc1",
+            "#ff7a36",
+          ];
+          const scale = Math.max(w, h);
+          for (let i = 0; i < colors.length; i++) {
+            const x =
+              w * (0.5 + 0.38 * Math.sin(t * (1.05 + i * 0.11) + i * 1.7));
+            const y =
+              h * (0.5 + 0.42 * Math.cos(t * (0.82 + i * 0.09) + i * 2.1));
+            const r = scale * (0.28 + 0.07 * Math.sin(t * 1.3 + i));
+            const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+            g.addColorStop(0, colors[i] + "d8");
+            g.addColorStop(0.36, colors[i] + "75");
+            g.addColorStop(1, colors[i] + "00");
+            ctx.fillStyle = g;
+            ctx.beginPath();
+            ctx.arc(x, y, r, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.globalCompositeOperation = "source-over";
+          requestAnimationFrame(renderLiquid);
+        }
+
+        window.addEventListener("resize", resize, { passive: true });
+        resize();
+        requestAnimationFrame(renderLiquid);
+
+        // Preview helpers: ?skip or ?scene=0..3.
+        const params = new URLSearchParams(location.search);
+        const inspectionMode = params.has("skip");
+        const previewScene = Number(params.get("scene"));
+        if (
+          params.has("scene") &&
+          Number.isInteger(previewScene) &&
+          previewScene >= 0 &&
+          previewScene < scenes.length
+        ) {
+          clearTimers();
+          blackout.classList.remove("on");
+          showScene(previewScene);
+        } else if (inspectionMode) {
+          setTimeout(() => {
+            finishIntro();
+            intro.style.display = "none";
+          }, 60);
+        }
+      })();
+    </script>
+  </body>
 </html>

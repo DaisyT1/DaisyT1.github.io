@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f4f1ea" />
+    <meta name="robots" content="noindex, follow" />
+    <title>Page not found | Daisy T</title>
+    <style>
+      :root {
+        --ink: #11100f;
+        --paper: #f4f1ea;
+        --yellow: #f2d43d;
+        --pad: clamp(20px, 4vw, 58px);
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; background: var(--paper); }
+      body {
+        min-height: 100svh;
+        color: var(--ink);
+        font-family: Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      .page {
+        min-height: 100svh;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        padding: 0 var(--pad);
+      }
+      header {
+        min-height: 84px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgba(17, 16, 15, .2);
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        color: inherit;
+        text-decoration: none;
+      }
+      .mark { width: 28px; height: 28px; }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1.5fr) minmax(250px, .5fr);
+        gap: clamp(48px, 9vw, 150px);
+        align-items: end;
+        padding: clamp(64px, 10vh, 120px) 0 clamp(54px, 8vh, 92px);
+      }
+      .kicker {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin: 0 0 clamp(26px, 4vh, 44px);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+      }
+      .kicker::before { content: ""; width: 46px; height: 1px; background: currentColor; }
+      h1 {
+        margin: 0;
+        font-size: clamp(100px, 20vw, 300px);
+        font-weight: 500;
+        line-height: .7;
+        letter-spacing: -.085em;
+      }
+      h1 span { color: var(--yellow); }
+      .message { align-self: end; border-top: 1px solid var(--ink); padding-top: 18px; }
+      .message h2 {
+        margin: 0 0 18px;
+        font-size: clamp(32px, 4vw, 58px);
+        font-weight: 500;
+        line-height: .95;
+        letter-spacing: -.055em;
+      }
+      .message p { margin: 0 0 34px; color: rgba(17, 16, 15, .6); font-size: 15px; line-height: 1.45; }
+      .home-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 60px;
+        border: 1px solid var(--ink);
+        border-radius: 100px;
+        padding: 0 22px;
+        color: inherit;
+        text-decoration: none;
+        font-size: 13px;
+      }
+      .home-link span:last-child { font-size: 20px; transition: transform .25s; }
+      .home-link:hover span:last-child { transform: translateX(5px); }
+      footer {
+        min-height: 74px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-top: 1px solid rgba(17, 16, 15, .2);
+        color: rgba(17, 16, 15, .6);
+        font-size: 11px;
+        letter-spacing: .04em;
+      }
+      footer a { color: inherit; text-underline-offset: 3px; }
+      a:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+      @media (max-width: 800px) {
+        header { min-height: 68px; }
+        main { grid-template-columns: 1fr; gap: 58px; align-items: start; padding: 54px 0 44px; }
+        h1 { font-size: clamp(110px, 42vw, 180px); }
+        footer { min-height: 64px; }
+        footer span:first-child { display: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <a class="brand" href="/" aria-label="Daisy T home">
+          <svg class="mark" viewBox="0 0 40 40" aria-hidden="true">
+            <g fill="none" stroke="currentColor" stroke-width="1.35">
+              <ellipse cx="20" cy="9" rx="3.4" ry="7.2" />
+              <ellipse cx="20" cy="31" rx="3.4" ry="7.2" />
+              <ellipse cx="9" cy="20" rx="7.2" ry="3.4" />
+              <ellipse cx="31" cy="20" rx="7.2" ry="3.4" />
+              <ellipse cx="12.2" cy="12.2" rx="3.4" ry="7.2" transform="rotate(-45 12.2 12.2)" />
+              <ellipse cx="27.8" cy="27.8" rx="3.4" ry="7.2" transform="rotate(-45 27.8 27.8)" />
+              <ellipse cx="27.8" cy="12.2" rx="3.4" ry="7.2" transform="rotate(45 27.8 12.2)" />
+              <ellipse cx="12.2" cy="27.8" rx="3.4" ry="7.2" transform="rotate(45 12.2 27.8)" />
+              <circle cx="20" cy="20" r="4.2" fill="#f2d43d" stroke="none" />
+            </g>
+          </svg>
+        </a>
+      </header>
+
+      <main>
+        <div>
+          <p class="kicker">Page not found</p>
+          <h1>404<span>.</span></h1>
+        </div>
+        <section class="message" aria-labelledby="not-found-title">
+          <h2 id="not-found-title">Nothing to see here.</h2>
+          <p>The page may have moved, or the address might be slightly off.</p>
+          <a class="home-link" href="/"><span>Back to the homepage</span><span aria-hidden="true">→</span></a>
+        </section>
+      </main>
+
+      <footer>
+        <span>Independent design &amp; development</span>
+        <span>© 2026 Daisy T</span>
+        <a href="mailto:hello@daisyt.co">hello@daisyt.co</a>
+      </footer>
+    </div>
+  </body>
+</html>
